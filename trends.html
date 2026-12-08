@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Trends · {{ app_title }}{% endblock %}
+{% block content %}
+<section class="hero"><h1>Is the rain changing? 📈</h1><p>See how a district's yearly rainfall moves over time.</p></section>
+<form class="picker card" method="get">
+  <label>Which district?
+    <select name="district" onchange="this.form.submit()">{% for d in districts %}<option {{ 'selected' if d == district }}>{{ d }}</option>{% endfor %}</select>
+  </label>
+  <button type="submit">Show trend</button>
+</form>
+{% if rows %}
+<div class="card story">{{ story }}</div>
+<div class="card"><h2>Yearly total (mm)</h2>{{ chart }}</div>
+<div class="card scroll">
+  <table>
+    <tr><th>Year</th><th>Total (mm)</th><th>Difference vs usual</th><th>Category</th></tr>
+    {% for r in rows %}<tr><td>{{ r.year }}</td><td>{{ '%.0f'|format(r.total) }}</td><td>{{ '%+.0f'|format(r.pct) }}%</td><td>{{ icons[r.cat] }} {{ r.cat }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% else %}<div class="card">This district has no complete year of data yet.</div>{% endif %}
+{% endblock %}

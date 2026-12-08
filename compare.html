@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Compare districts · {{ app_title }}{% endblock %}
+{% block content %}
+<section class="hero"><h1>Who got the most rain? ⚖️</h1><p>Compare every district in one year.</p></section>
+<form class="picker card" method="get">
+  <label>Choose a year
+    <select name="year" onchange="this.form.submit()">{% for y in years %}<option {{ 'selected' if y == year }}>{{ y }}</option>{% endfor %}</select>
+  </label>
+  <button type="submit">Compare</button>
+</form>
+<div class="card story">In {{ year }}, <b>{{ top.District }}</b> was the wettest district with {{ '%.0f'|format(top['Total (mm)']) }} mm,
+  while <b>{{ bottom.District }}</b> received the least with {{ '%.0f'|format(bottom['Total (mm)']) }} mm.</div>
+<div class="card"><h2>Total rain in {{ year }} (mm)</h2>{{ chart }}</div>
+<div class="card scroll">
+  <table>
+    <tr><th>District</th><th>Total (mm)</th><th>Usual (mm)</th><th>Difference</th><th>Category</th></tr>
+    {% for r in rows %}
+    <tr><td>{{ r.District }}</td><td>{{ '%.0f'|format(r['Total (mm)']) }}</td><td>{{ '%.0f'|format(r['Long-term avg (mm)']) }}</td>
+        <td>{{ '%+.0f'|format(r['Difference (%)']) }}%</td><td>{{ icons[r.Category] }} {{ r.Category }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

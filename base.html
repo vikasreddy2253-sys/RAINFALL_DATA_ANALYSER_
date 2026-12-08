@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_title }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('home') }}">🌧️ {{ app_title }}</a>
+    <nav>
+      <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="on"{% endif %}>My district</a>
+      <a href="{{ url_for('compare') }}" {% if request.endpoint == 'compare' %}class="on"{% endif %}>Compare</a>
+      <a href="{{ url_for('trends') }}" {% if request.endpoint == 'trends' %}class="on"{% endif %}>Trends</a>
+      <a href="{{ url_for('upload') }}" {% if request.endpoint == 'upload' %}class="on"{% endif %}>Your data</a>
+      <a href="{{ url_for('guide') }}" {% if request.endpoint == 'guide' %}class="on"{% endif %}>Guide</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <p>Demo numbers on this site are <strong>illustrative sample data</strong>, not official records.
+       Built by Team B-17 · Python Hackathon A.Y. 2026-27 · Malla Reddy Technical Campus</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Your data · {{ app_title }}{% endblock %}
+{% block content %}
+<section class="hero"><h1>Bring your own data 📥</h1><p>Check a rainfall CSV and get a quick summary. Your file is only read, never stored.</p></section>
+<div class="card">
+  <p>Your CSV needs the columns <code>district, year, month, rainfall_mm</code>. Month can be 1-12 or a name like Jun.</p>
+  <form method="post" enctype="multipart/form-data" class="picker">
+    <label>Choose your CSV file <input type="file" name="file" accept=".csv"></label>
+    <button type="submit">Check my file</button>
+  </form>
+</div>
+{% if result %}
+  {% if result.error %}<div class="card bad">⚠️ {{ result.error }}</div>
+  {% else %}<div class="card ok">✅ Found <b>{{ result.rows }}</b> good rows for <b>{{ result.districts }}</b> district(s).</div>
+  <div class="card story">{{ result.story }}</div>{% endif %}
+  {% if result.problems %}<div class="card"><h2>Things to check</h2><ul>{% for p in result.problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+{% endif %}
+{% endblock %}

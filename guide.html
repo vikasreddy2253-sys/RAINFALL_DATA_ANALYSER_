@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Guide · {{ app_title }}{% endblock %}
+{% block content %}
+<section class="hero"><h1>How to read this site ℹ️</h1><p>No jargon, promise.</p></section>
+<div class="card">
+  <h2>What does "normal" mean?</h2>
+  <p>For every district we average its yearly totals. A year is then compared with that average, using bands similar to the India Meteorological Department's.</p>
+  <table>
+    <tr><th>Category</th><th>Difference from the district's usual rain</th></tr>
+    <tr><td>🌊 Excess</td><td>20% more or higher</td></tr>
+    <tr><td>🌦️ Normal</td><td>Between 19% less and 19% more</td></tr>
+    <tr><td>🏜️ Deficient</td><td>20% to 59% less</td></tr>
+    <tr><td>🔥 Scanty</td><td>60% less or lower</td></tr>
+  </table>
+  <h2>Only complete years count</h2>
+  <p>A year needs all 12 months of records to be used for averages and trends.</p>
+  <h2>About the numbers</h2>
+  <p>The data on this site is illustrative sample data, made from typical monthly patterns. For real decisions use official district rainfall from IMD or the Telangana government.</p>
+</div>
+{% endblock %}
